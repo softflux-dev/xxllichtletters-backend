@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orderbevestiging</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #ffffff;
+    }
+    .container {
+      max-width: 600px;
+      background: linear-gradient(145deg, #1e1e2e 0%, #252538 100%);
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .header {
+      background: linear-gradient(135deg, #fe6906 0%, #f76801 100%);
+      padding: 40px 30px;
+      text-align: center;
+    }
+    .header-icon { font-size: 48px; margin-bottom: 15px; }
+    .header-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #000;
+      margin-bottom: 8px;
+    }
+    .header-subtitle {
+      font-size: 16px;
+      color: rgba(0, 0, 0, 0.6);
+    }
+    .content { padding: 40px 30px; }
+    .greeting {
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+    .greeting strong { color: #ff6600; }
+    .message {
+      color: #b8b8c8;
+      line-height: 1.8;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .message strong { color: #ffffff; }
+    .info-box {
+      background:#ff6600;
+      border-left: 4px solid #ff6600;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+    }
+    .info-box p {
+      color: #000;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      margin: 25px 0;
+    }
+    .signature {
+      color: #b8b8c8;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .signature strong { color: #ff6600; }
+    .footer {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .footer-logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ff6600;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .footer-tagline {
+      color: #888;
+      font-size: 13px;
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+    .footer-contact {
+      color: #b8b8c8;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .footer-contact a {
+      color: #ff6600;
+      text-decoration: none;
+    }
+    .footer-copyright {
+      color: #666;
+      font-size: 12px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-icon">✅</div>
+      <div class="header-title">Orderbevestiging</div>
+      <div class="header-subtitle">Uw <%= orderType === 'Sale' ? 'Verkoop' : orderType === 'Rental' ? 'Verhuur' : orderType %> bestelling is bevestigd</div>
+    </div>
+
+    <div class="content">
+      <div class="greeting">
+        Hallo <strong><%= fullName %></strong>! 👋
+      </div>
+
+      <p class="message">
+        Bedankt voor uw bestelling bij <strong>XXL Lichtletters</strong>.
+        Uw order is bevestigd en wordt verwerkt.
+      </p>
+
+      <div class="info-box">
+        <p>
+          <strong>📄 Factuur Bijgevoegd</strong><br>
+          Uw factuur is bijgevoegd bij deze e-mail.
+          De betaling wordt op een later moment afgehandeld.
+        </p>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="message">
+        Heeft u vragen of wilt u meer informatie? Beantwoord gewoon deze e-mail
+        en ons team neemt zo snel mogelijk contact met u op.
+      </p>
+
+      <p class="signature">
+        Met vriendelijke groet,<br>
+        <strong>Team XXL Lichtletters</strong>
+      </p>
+    </div>
+
+    <div class="footer">
+      <div class="footer-logo">XXL Lichtletters</div>
+      <div class="footer-tagline">
+        Uw momenten verlichten
+      </div>
+      <div class="footer-contact">
+        <a href="tel:+31617311040">+31 6 1731 1040</a><br>
+        <a href="mailto:info@xxllichtletters.nl">info@xxllichtletters.nl</a>
+      </div>
+      <div class="footer-copyright">
+        © <%= year %> XXL Lichtletters. All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

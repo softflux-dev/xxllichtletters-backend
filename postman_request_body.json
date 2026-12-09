@@ -1,0 +1,28 @@
+{
+  "fullName": "Muhammad Yasir",
+  "email": "dexadoors@gmail.com",
+  "phoneNumber": "03342989198",
+  "city": "Karachi",
+  "deliveryAddress": "Karachi, Pakistan",
+  "orderType": "Rental",
+  "deliveryMethod": "PostNL",
+  "language": "en",
+  "rentalDetails": {
+    "enteredItem": "A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,B,B,B,B,B,B,C,C,C,C,C,C,C,C,C,C,C,C,C,C,B,B,B,B,B,B,B,B,D,D,#",
+    "selectedItems": ["Letter (A,B,C)"],
+    "deliveryAddress": "Karachi, Pakistan",
+    "deliveryDate": "2025-12-26T03:00:00.000Z",
+    "deliveryTime": "00:00",
+    "eventDate": "2025-12-26T03:00:00.000Z",
+    "eventTime": "00:00",
+    "pickupDate": "2025-12-31T03:00:00.000Z",
+    "pickupTime": "00:00",
+    "pickupAddress": "Karachi, Pakistan",
+    "pickupAddressSameAsDelivery": true,
+    "quantity": 1,
+    "lat": 24.8607343,
+    "long": 67.0011364,
+    "additionalNotes": ""
+  }
+}
+

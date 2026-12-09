@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uw Offerte is Goedgekeurd</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #ffffff;
+    }
+    .container {
+      max-width: 600px;
+      background: linear-gradient(145deg, #1e1e2e 0%, #252538 100%);
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .header {
+      background: linear-gradient(135deg, #28a745 0%, #34d058 100%);
+      padding: 40px 30px;
+      text-align: center;
+    }
+    .header-icon { font-size: 48px; margin-bottom: 15px; }
+    .header-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .header-subtitle {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .content { padding: 40px 30px; }
+    .greeting {
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+    .greeting strong { color: #ff6600; }
+    .message {
+      color: #b8b8c8;
+      line-height: 1.8;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .message strong { color: #ffffff; }
+    .order-details {
+      background: rgba(255, 102, 0, 0.08);
+      border-left: 4px solid #ff6600;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+    }
+    .order-details h3 {
+      color: #ff6600;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    .order-details p {
+      color: #d4d4de;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 8px;
+    }
+    .order-details strong {
+      color: #ffffff;
+    }
+    .price-box {
+      background: rgba(40, 167, 69, 0.1);
+      border: 2px solid #28a745;
+      border-radius: 15px;
+      padding: 25px;
+      margin: 25px 0;
+      text-align: center;
+    }
+    .price-label {
+      color: #b8b8c8;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .price-amount {
+      color: #28a745;
+      font-size: 36px;
+      font-weight: 700;
+    }
+    .price-breakdown {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+    }
+    .price-breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      color: #b8b8c8;
+      font-size: 14px;
+      margin: 8px 0;
+      padding: 0 10px;
+    }
+    .price-breakdown-row.subtotal {
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-weight: 600;
+    }
+    .price-breakdown-row.total {
+      color: #28a745;
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 2px solid rgba(40, 167, 69, 0.3);
+    }
+    .price-breakdown-label {
+      flex: 1;
+    }
+    .price-breakdown-value {
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .btn-container {
+      text-align: center;
+      margin: 35px 0;
+    }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff6600 0%, #ff8c3a 100%);
+      color: #000;
+      padding: 18px 50px;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 25px rgba(255, 102, 0, 0.3);
+      transition: transform 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      margin: 25px 0;
+    }
+    .signature {
+      color: #b8b8c8;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .signature strong { color: #ff6600; }
+    .footer {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .footer-logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ff6600;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .footer-tagline {
+      color: #888;
+      font-size: 13px;
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+    .footer-contact {
+      color: #b8b8c8;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .footer-contact a {
+      color: #ff6600;
+      text-decoration: none;
+    }
+    .footer-copyright {
+      color: #666;
+      font-size: 12px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-icon">✅</div>
+      <div class="header-title">Offerte Goedgekeurd!</div>
+      <div class="header-subtitle">Uw custom design offerte is klaar</div>
+    </div>
+
+    <div class="content">
+      <div class="greeting">
+        Geweldig nieuws, <strong><%= fullName %></strong>! 🎉
+      </div>
+
+      <p class="message">
+        Ons team heeft uw custom design aanvraag bekeken en we zijn verheugd om u te informeren 
+        dat uw offerte is goedgekeurd! We hebben zorgvuldig de prijs voor uw unieke ontwerp vastgesteld.
+      </p>
+
+      <div class="order-details">
+        <h3>📋 Bestelgegevens</h3>
+        <p><strong>Bestelnummer:</strong> <%= orderId %></p>
+        <p><strong>Type:</strong> <%= saleType === 'custom' ? 'Aangepast Ontwerp' : saleType === 'standard' ? 'Standaard' : saleType %></p>
+        <% if (designType) { %>
+          <p><strong>Ontwerp Type:</strong> <%= designType %></p>
+        <% } %>
+      </div>
+
+      <div class="price-box">
+        <div class="price-label">
+          Totaal Te Betalen
+        </div>
+        <div class="price-amount">€<%= totalAmount %></div>
+        
+        <div class="price-breakdown">
+          <div class="price-breakdown-row">
+            <span class="price-breakdown-label">Ontwerp & Productie:</span>
+            <span class="price-breakdown-value">€<%= priceBreakdown.basePrice %></span>
+          </div>
+          
+          <% if (priceBreakdown.transportCost && parseFloat(priceBreakdown.transportCost) > 0) { %>
+            <div class="price-breakdown-row">
+              <span class="price-breakdown-label">Bezorgkosten:</span>
+              <span class="price-breakdown-value">€<%= priceBreakdown.transportCost %></span>
+            </div>
+          <% } %>
+          
+          <div class="price-breakdown-row subtotal">
+            <span class="price-breakdown-label">Subtotaal (excl. BTW):</span>
+            <span class="price-breakdown-value">€<%= priceBreakdown.subtotalBeforeVat %></span>
+          </div>
+          
+          <div class="price-breakdown-row">
+            <span class="price-breakdown-label">BTW (21%):</span>
+            <span class="price-breakdown-value">€<%= priceBreakdown.vat %></span>
+          </div>
+          
+          <div class="price-breakdown-row total">
+            <span class="price-breakdown-label">Totaal (incl. BTW):</span>
+            <span class="price-breakdown-value">€<%= priceBreakdown.grandTotal %></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="message">
+        Om uw bestelling te bevestigen en de productie te starten, 
+        klik op de onderstaande knop om door te gaan met de betaling:
+      </p>
+
+      <div class="btn-container">
+        <a href="<%= paymentLink %>" class="btn">
+          Ga Naar Betaling
+        </a>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="message">
+        <strong>Wat gebeurt er hierna?</strong><br>
+        Na ontvangst van uw betaling starten we direct met de productie van uw custom ontwerp. 
+        U ontvangt regelmatig updates over de voortgang en de verwachte leverdatum.
+      </p>
+
+      <p class="message">
+        Heeft u vragen over de offerte of wilt u wijzigingen bespreken? 
+        Beantwoord gewoon deze e-mail en ons team helpt u graag verder.
+      </p>
+
+      <p class="signature">
+        Met vriendelijke groet,<br>
+        <strong>Team XXL Lichtletters</strong>
+      </p>
+    </div>
+
+    <div class="footer">
+      <div class="footer-logo">XXL Lichtletters</div>
+      <div class="footer-tagline">
+        Uw momenten verlichten
+      </div>
+      <div class="footer-contact">
+        <a href="tel:+31617311040">+31 6 1731 1040</a><br>
+        <a href="mailto:info@xxllichtletters.nl">info@xxllichtletters.nl</a>
+      </div>
+      <div class="footer-copyright">
+        © <%= year %> XXL Lichtletters. Alle rechten voorbehouden.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

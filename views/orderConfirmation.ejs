@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bestelbevestiging</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #ffffff;
+    }
+    .container {
+      max-width: 600px;
+      background: linear-gradient(145deg, #1e1e2e 0%, #252538 100%);
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .header {
+      background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+      padding: 40px 30px;
+      text-align: center;
+    }
+    .header-icon { font-size: 48px; margin-bottom: 15px; }
+    .header-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .header-subtitle {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .content { padding: 40px 30px; }
+    .greeting {
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+    .greeting strong { color: #28a745; }
+    .message {
+      color: #b8b8c8;
+      line-height: 1.8;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .success-badge {
+      background: rgba(40, 167, 69, 0.15);
+      border: 2px solid #28a745;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin: 25px 0;
+    }
+    .success-badge .checkmark { font-size: 40px; margin-bottom: 10px; }
+    .success-badge .text {
+      color: #28a745;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .info-section {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 12px;
+      margin: 25px 0;
+    }
+    .section-title {
+      color: #ff6600;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .detail-grid { display: grid; gap: 15px; }
+    .detail-item {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .detail-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .detail-label { color: #888; font-size: 14px; }
+    .detail-value { color: #fff; font-size: 14px; font-weight: 500; text-align: right; }
+    .total-row {
+      background: rgba(255, 102, 0, 0.15);
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+    .total-row .detail-label { color: #ff6600; font-weight: 600; }
+    .total-row .detail-value { color: #ff6600; font-size: 18px; font-weight: 700; }
+    .info-box {
+      background: rgba(255, 102, 0, 0.1);
+      border-left: 4px solid #ff6600;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+    }
+    .info-box p {
+      color: #d4d4de;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      margin: 25px 0;
+    }
+    .signature {
+      color: #b8b8c8;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .signature strong { color: #ff6600; }
+    .footer {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .footer-logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ff6600;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .footer-tagline {
+      color: #888;
+      font-size: 13px;
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+    .footer-contact {
+      color: #b8b8c8;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .footer-contact a {
+      color: #ff6600;
+      text-decoration: none;
+    }
+    .footer-copyright {
+      color: #666;
+      font-size: 12px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-icon">✅</div>
+      <div class="header-title">Bestelling Bevestigd!</div>
+      <div class="header-subtitle">Bedankt voor uw aankoop</div>
+    </div>
+
+    <div class="content">
+      <div class="greeting">
+        Beste <strong><%= customerName %></strong>,
+      </div>
+
+      <p class="message">
+        Geweldig nieuws! Uw bestelling is bevestigd en wordt nu verwerkt. We kijken ernaar uit om licht te brengen bij uw evenement!
+      </p>
+
+      <div class="success-badge">
+        <div class="checkmark">✓</div>
+        <div class="text">Betaling Geslaagd</div>
+      </div>
+
+      <div class="info-section">
+        <div class="section-title">📋 Besteloverzicht</div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">Bestelnummer</span>
+            <span class="detail-value"><%= orderId %></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Bestellingstype</span>
+            <span class="detail-value"><%= orderType === 'Sale' ? 'Verkoop' : orderType === 'Rental' ? 'Verhuur' : orderType %></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Besteldatum</span>
+            <span class="detail-value"><%= orderDate %></span>
+          </div>
+        </div>
+        <div class="total-row">
+          <div class="detail-item" style="border: none; padding: 0;">
+            <span class="detail-label">Totaalbedrag</span>
+            <span class="detail-value">€<%= totalAmount %></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="section-title">📍 Bezorginformatie</div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">Bezorgadres</span>
+            <span class="detail-value"><%= deliveryAddress %></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Stad</span>
+            <span class="detail-value"><%= city %></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Bezorgmethode</span>
+            <span class="detail-value"><%= deliveryMethod === 'Delivery' || deliveryMethod === 'OnDelivery' ? 'Bezorging door XXL' : deliveryMethod === 'Pickup' ? 'Afhalen' : deliveryMethod %></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <p>
+          <strong>Wat nu?</strong><br>
+          Ons team zal uw bestelling voorbereiden en u ontvangt een nieuwe e-mail zodra uw bestelling onderweg is.
+        </p>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="message">
+        Heeft u vragen over uw bestelling? Beantwoord gewoon deze e-mail en ons team zal u helpen.
+      </p>
+
+      <p class="signature">
+        Bedankt dat u voor ons heeft gekozen!<br>
+        <strong>Team XXL Lichtletters</strong>
+      </p>
+    </div>
+
+    <div class="footer">
+      <div class="footer-logo">XXL Lichtletters</div>
+      <div class="footer-tagline">
+        Uw momenten verlichten
+      </div>
+      <div class="footer-contact">
+        <a href="tel:+31617311040">+31 6 1731 1040</a><br>
+        <a href="mailto:info@xxllichtletters.nl">info@xxllichtletters.nl</a>
+      </div>
+      <div class="footer-copyright">
+        © <%= year %> XXL Lichtletters. All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

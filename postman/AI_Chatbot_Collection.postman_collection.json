@@ -1,0 +1,635 @@
+{
+  "info": {
+    "name": "AI Chatbot - XXL Lichtletters",
+    "_postman_id": "ai-chatbot-xxl-lichtletters",
+    "description": "All API endpoints for the AI Chatbot integration: Q&A Knowledge Base, Support Tickets, Website Content, and Public Chat.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://letters-staging-ee2c521c5f45.herokuapp.com/api",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NTUxMWE1ODQ4MmM5MzlhMWFlNjAwMCIsImVtYWlsIjoibm9tYW5hbGFtdHlAZ21haWwuY29tIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc2MjQwMjQwLCJleHAiOjE3ODE0MjQyNDB9.FdWBZU3YnTG3m5qSkdlj1Y9aqf4PIWB6rFaLLTYQSRE",
+      "type": "string"
+    },
+    {
+      "key": "qaEntryId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ticketId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "contentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "chatSessionId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{adminToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Q&A Knowledge Base",
+      "description": "Admin CRUD for Q&A entries that train the AI chatbot (Priority 1 knowledge source).",
+      "item": [
+        {
+          "name": "Create Q&A Entry",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var json = pm.response.json();",
+                  "    pm.collectionVariables.set('qaEntryId', json.data._id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Wat kosten de lichtletters om te huren?\",\n  \"answer\": \"De huurprijzen beginnen vanaf €15 per letter per dag. Neem contact met ons op voor een offerte op maat.\",\n  \"category\": \"Pricing\",\n  \"keywords\": [\"prijs\", \"kosten\", \"huren\", \"tarief\"],\n  \"status\": \"Active\",\n  \"language\": \"NL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chatbot-qa/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["chatbot-qa", "create"]
+            }
+          }
+        },
+        {
+          "name": "Get All Q&A Entries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chatbot-qa/all?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["chatbot-qa", "all"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" },
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "category", "value": "Pricing", "disabled": true },
+                { "key": "status", "value": "Active", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Q&A Entries (with Category filter)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chatbot-qa/all?category=Pricing&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["chatbot-qa", "all"],
+              "query": [
+                { "key": "category", "value": "Pricing" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Q&A Entries (with Status filter)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chatbot-qa/all?status=Active&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["chatbot-qa", "all"],
+              "query": [
+                { "key": "status", "value": "Active" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Q&A Entries (with Search)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chatbot-qa/all?search=prijs&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["chatbot-qa", "all"],
+              "query": [
+                { "key": "search", "value": "prijs" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chatbot-qa/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["chatbot-qa", "categories"]
+            }
+          }
+        },
+        {
+          "name": "Get Q&A Entry by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chatbot-qa/{{qaEntryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["chatbot-qa", "{{qaEntryId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Q&A Entry",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answer\": \"De huurprijzen beginnen vanaf €15 per letter per dag. Bekijk onze website voor meer details of vraag een offerte aan.\",\n  \"status\": \"Active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chatbot-qa/update/{{qaEntryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["chatbot-qa", "update", "{{qaEntryId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Q&A Entry",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chatbot-qa/delete/{{qaEntryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["chatbot-qa", "delete", "{{qaEntryId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Support Tickets",
+      "description": "Customer support ticket lifecycle: creation (public), admin management, email responses.",
+      "item": [
+        {
+          "name": "Create Ticket (Public)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var json = pm.response.json();",
+                  "    pm.collectionVariables.set('ticketId', json.data._id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jan de Vries\",\n  \"email\": \"jan@example.com\",\n  \"subject\": \"Pricing\",\n  \"description\": \"Ik wil graag weten wat de kosten zijn voor 10 letters voor een bruiloft.\",\n  \"conversationContext\": [\n    { \"role\": \"user\", \"content\": \"Hoeveel kost het om LOVE te huren?\" },\n    { \"role\": \"assistant\", \"content\": \"De prijzen hangen af van het aantal letters en de huurduur. Wilt u een supportticket aanmaken voor een persoonlijke offerte?\" },\n    { \"role\": \"user\", \"content\": \"Ja graag\" }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/support-tickets/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["support-tickets", "create"]
+            }
+          }
+        },
+        {
+          "name": "Get All Tickets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/support-tickets/all?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["support-tickets", "all"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" },
+                { "key": "status", "value": "", "disabled": true },
+                { "key": "subject", "value": "", "disabled": true },
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "dateFrom", "value": "", "disabled": true },
+                { "key": "dateTo", "value": "", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Tickets (Status filter)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/support-tickets/all?status=New&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["support-tickets", "all"],
+              "query": [
+                { "key": "status", "value": "New" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Tickets (Search by name/email/ID)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/support-tickets/all?search=jan&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["support-tickets", "all"],
+              "query": [
+                { "key": "search", "value": "jan" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Tickets (Date range)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/support-tickets/all?dateFrom=2026-03-01&dateTo=2026-03-31&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["support-tickets", "all"],
+              "query": [
+                { "key": "dateFrom", "value": "2026-03-01" },
+                { "key": "dateTo", "value": "2026-03-31" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Ticket by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/support-tickets/{{ticketId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["support-tickets", "{{ticketId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Ticket Status (Mark Resolved)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Resolved\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/support-tickets/{{ticketId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["support-tickets", "{{ticketId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Update Ticket Status (Close Ticket)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Closed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/support-tickets/{{ticketId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["support-tickets", "{{ticketId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Respond to Ticket (Send Email)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Beste Jan, bedankt voor uw vraag. Voor 10 letters voor een bruiloft rekenen wij €150 per dag inclusief bezorging. Wilt u een offerte ontvangen? Met vriendelijke groet, Team XXL Lichtletters\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/support-tickets/{{ticketId}}/respond",
+              "host": ["{{baseUrl}}"],
+              "path": ["support-tickets", "{{ticketId}}", "respond"]
+            }
+          }
+        },
+        {
+          "name": "Delete Ticket",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/support-tickets/delete/{{ticketId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["support-tickets", "delete", "{{ticketId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Website Content",
+      "description": "Admin CRUD for manually ingested website content (Priority 2 AI knowledge source).",
+      "item": [
+        {
+          "name": "Create Website Content",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var json = pm.response.json();",
+                  "    pm.collectionVariables.set('contentId', json.data._id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Prijzen Pagina\",\n  \"content\": \"XXL Lichtletters biedt LED lichtletters te huur en te koop. Huurprijzen starten vanaf €15 per letter per dag. Koopletters zijn beschikbaar vanaf €89 per stuk. Bezorging in heel Nederland mogelijk.\",\n  \"sourceUrl\": \"https://xxllichtletters.nl/prijzen\",\n  \"category\": \"Pricing\",\n  \"status\": \"Active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/website-content/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["website-content", "create"]
+            }
+          }
+        },
+        {
+          "name": "Get All Website Content",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/website-content/all?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["website-content", "all"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" },
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "category", "value": "", "disabled": true },
+                { "key": "status", "value": "", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Website Content by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/website-content/{{contentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["website-content", "{{contentId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Website Content",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"XXL Lichtletters biedt LED lichtletters te huur en te koop. Huurprijzen starten vanaf €15 per letter per dag. Koopletters beschikbaar vanaf €89 per stuk. Bezorging in heel Nederland. Gratis bezorging bij bestellingen boven €200.\",\n  \"status\": \"Active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/website-content/update/{{contentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["website-content", "update", "{{contentId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Website Content",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/website-content/delete/{{contentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["website-content", "delete", "{{contentId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Public Chat (No Auth)",
+      "description": "Public endpoints for the frontend chat widget. No authentication required.",
+      "item": [
+        {
+          "name": "Send Chat Message (start - language handshake)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Hallo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chatbot/message",
+              "host": ["{{baseUrl}}"],
+              "path": ["chatbot", "message"]
+            }
+          }
+        },
+        {
+          "name": "Send Chat Message (choose language with session)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Nederlands\",\n  \"sessionId\": \"{{chatSessionId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chatbot/message",
+              "host": ["{{baseUrl}}"],
+              "path": ["chatbot", "message"]
+            }
+          }
+        },
+        {
+          "name": "Send Chat Message (out of scope test)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What is the capital of France?\",\n  \"sessionId\": \"{{chatSessionId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chatbot/message",
+              "host": ["{{baseUrl}}"],
+              "path": ["chatbot", "message"]
+            }
+          }
+        },
+        {
+          "name": "Delete Chat Session (param)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chatbot/session/{{chatSessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["chatbot", "session", "{{chatSessionId}}"]
+            },
+            "description": "Removes server-side chat history for a session UUID. Response: data.deleted (boolean). Use when the user closes the widget or you need to reset without creating a ticket. After a verified ticket, POST /message returns chatCleared true and sessionId null — the server already deletes the session."
+          }
+        },
+        {
+          "name": "Delete Chat Session (JSON body)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": \"{{chatSessionId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chatbot/session",
+              "host": ["{{baseUrl}}"],
+              "path": ["chatbot", "session"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

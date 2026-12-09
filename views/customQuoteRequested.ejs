@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nieuwe Aangepaste Offerte Aanvraag</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #ffffff;
+    }
+    .container {
+      max-width: 600px;
+      background: linear-gradient(145deg, #1e1e2e 0%, #252538 100%);
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .header {
+      background: linear-gradient(135deg, #ff6600 0%, #ff8c3a 100%);
+      padding: 40px 30px;
+      text-align: center;
+    }
+    .header-icon { font-size: 48px; margin-bottom: 15px; }
+    .header-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .header-subtitle {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .content { padding: 40px 30px; }
+    .greeting {
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+    .greeting strong { color: #ff6600; }
+    .message {
+      color: #b8b8c8;
+      line-height: 1.8;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .message strong { color: #ffffff; }
+    .order-details {
+      background: rgba(255, 102, 0, 0.08);
+      border-left: 4px solid #ff6600;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+    }
+    .order-details h3 {
+      color: #ff6600;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    .order-details p {
+      color: #d4d4de;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 8px;
+    }
+    .order-details strong {
+      color: #ffffff;
+    }
+    .action-box {
+      background: rgba(255, 193, 7, 0.1);
+      border: 2px solid #ffc107;
+      border-radius: 15px;
+      padding: 25px;
+      margin: 25px 0;
+      text-align: center;
+    }
+    .action-label {
+      color: #ffc107;
+      font-size: 14px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .action-message {
+      color: #ffffff;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      margin: 25px 0;
+    }
+    .signature {
+      color: #b8b8c8;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .signature strong { color: #ff6600; }
+    .footer {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .footer-logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ff6600;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .footer-tagline {
+      color: #888;
+      font-size: 13px;
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+    .footer-text {
+      color: #666;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .info-row:last-child {
+      border-bottom: none;
+    }
+    .info-label {
+      color: #888;
+      font-size: 14px;
+    }
+    .info-value {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-icon">📋</div>
+      <div class="header-title">Nieuwe Aangepaste Offerte Aanvraag</div>
+      <div class="header-subtitle">Actie vereist: Beoordeel en stel betalingsbedrag in</div>
+    </div>
+
+    <div class="content">
+      <div class="greeting">
+        Beste Beheerder,
+      </div>
+
+      <div class="message">
+        Er is een nieuwe <strong>aangepaste bestelling</strong> binnengekomen die uw aandacht vereist. 
+        De klant heeft een offerte aangevraagd voor een aangepast ontwerp en u moet het betalingsbedrag handmatig instellen.
+      </div>
+
+      <div class="order-details">
+        <h3>📦 Bestelgegevens</h3>
+        <div class="info-row">
+          <span class="info-label">Bestelnummer:</span>
+          <span class="info-value"><%= orderId %></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Klantnaam:</span>
+          <span class="info-value"><%= customerName %></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">E-mail:</span>
+          <span class="info-value"><%= customerEmail %></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Telefoon:</span>
+          <span class="info-value"><%= customerPhone || 'Niet opgegeven' %></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Stad:</span>
+          <span class="info-value"><%= city || 'Niet opgegeven' %></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Bezorgadres:</span>
+          <span class="info-value"><%= deliveryAddress || 'Niet opgegeven' %></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Verkooptype:</span>
+          <span class="info-value"><%= (saleType === 'custom' ? 'Aangepast' : saleType === 'standard' ? 'Standaard' : saleType) || 'Aangepast' %></span>
+        </div>
+        <% if (designType) { %>
+        <div class="info-row">
+          <span class="info-label">Ontwerptype:</span>
+          <span class="info-value"><%= designType %></span>
+        </div>
+        <% } %>
+        <div class="info-row">
+          <span class="info-label">Aanmaakdatum:</span>
+          <span class="info-value"><%= createdAt %></span>
+        </div>
+      </div>
+
+      <% if (designDescription) { %>
+      <div class="order-details">
+        <h3>💡 Ontwerp Beschrijving</h3>
+        <p><%= designDescription %></p>
+      </div>
+      <% } %>
+
+      <% if (preferredColorsAndFonts) { %>
+      <div class="order-details">
+        <h3>🎨 Voorkeuren</h3>
+        <p><strong>Kleuren & Lettertypes:</strong> <%= preferredColorsAndFonts %></p>
+      </div>
+      <% } %>
+
+      <div class="action-box">
+        <div class="action-label">⚠️ ACTIE VEREIST</div>
+        <div class="action-message">
+          Log in op het beheerpaneel om deze bestelling te beoordelen en het betalingsbedrag in te stellen. 
+          Zodra u het bedrag heeft ingesteld, ontvangt de klant automatisch een e-mail met de offerte en betalingslink.
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="signature">
+        Met vriendelijke groet,<br/>
+        <strong>XXL Lichtletters Systeem</strong>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-logo">XXL LICHTLETTERS</div>
+      <div class="footer-tagline">Uw partner voor opvallende lichtletters</div>
+      <div class="footer-text">
+        © <%= year %> XXL Lichtletters. Alle rechten voorbehouden.<br/>
+        Deze e-mail is automatisch gegenereerd. Gelieve niet te antwoorden.
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

@@ -1,0 +1,21 @@
+{
+  "fullName": "John Doe",
+  "email": "john.doe@example.com",
+  "phoneNumber": "+31612345678",
+  "city": "Amsterdam",
+  "deliveryAddress": "Damrak 1, 1012 LG Amsterdam",
+  "orderType": "Sale",
+  "saleDetails": {
+    "saleType": "standard",
+    "enteredItem": "HELLO123",
+    "selectedItems": [
+      "Letter (A,B,C)",
+      "Number (1,2,3)"
+    ],
+    "quantity": 1
+  },
+  "lat": 52.370216,
+  "long": 4.895168,
+  "language": "en"
+}
+

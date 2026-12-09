@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lage Voorraad Waarschuwing</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #ffffff;
+    }
+    .container {
+      max-width: 600px;
+      background: linear-gradient(145deg, #1e1e2e 0%, #252538 100%);
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .header {
+      background: linear-gradient(135deg, #d9534f 0%, #c9302c 100%);
+      padding: 40px 30px;
+      text-align: center;
+    }
+    .header-icon { font-size: 48px; margin-bottom: 15px; }
+    .header-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .header-subtitle {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .content { padding: 40px 30px; }
+    .greeting {
+      font-size: 20px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+    .message {
+      color: #b8b8c8;
+      line-height: 1.8;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .alert-box {
+      background: rgba(217, 83, 79, 0.15);
+      border-left: 4px solid #d9534f;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+    }
+    .alert-box-title {
+      color: #d9534f;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+    .item-list {
+      list-style: none;
+      padding: 0;
+    }
+    .item-list li {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      color: #d4d4de;
+      font-size: 14px;
+    }
+    .item-list li strong { color: #fff; }
+    .order-details {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+    }
+    .order-details-title {
+      color: #ff6600;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-label { color: #888; font-size: 14px; }
+    .detail-value { color: #fff; font-size: 14px; font-weight: 500; }
+    .action-box {
+      background: rgba(255, 102, 0, 0.1);
+      border-left: 4px solid #ff6600;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+    }
+    .action-box p {
+      color: #d4d4de;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .action-box strong { color: #ff6600; }
+    .footer {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .footer-logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ff6600;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .footer-tagline {
+      color: #888;
+      font-size: 13px;
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+    .footer-contact {
+      color: #b8b8c8;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .footer-contact a {
+      color: #ff6600;
+      text-decoration: none;
+    }
+    .footer-copyright {
+      color: #666;
+      font-size: 12px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-icon">⚠️</div>
+      <div class="header-title">Lage Voorraad Waarschuwing</div>
+      <div class="header-subtitle">Onmiddellijke aandacht vereist</div>
+    </div>
+
+    <div class="content">
+      <div class="greeting">Beste Beheerder,</div>
+
+      <p class="message">
+        Er is een bestelling ontvangen, maar <strong>de voorraadniveaus zijn onvoldoende</strong> voor sommige items. Controleer en onderneem actie.
+      </p>
+
+      <div class="alert-box">
+        <div class="alert-box-title">📦 Onvoldoende Items</div>
+        <ul class="item-list">
+          <% insufficientItems.forEach(function(item) { %>
+            <li>
+              <strong><%= item.char %></strong> — Aangevraagd: <%= item.requested %>, Beschikbaar: <%= item.available %>
+            </li>
+          <% }); %>
+        </ul>
+      </div>
+
+      <div class="order-details">
+        <div class="order-details-title">📋 Bestelgegevens</div>
+        <div class="detail-row">
+          <span class="detail-label">Bestelnummer</span>
+          <span class="detail-value"><%= orderId %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Klant</span>
+          <span class="detail-value"><%= customerName %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">E-mail</span>
+          <span class="detail-value"><%= customerEmail %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Besteltype</span>
+          <span class="detail-value"><%= orderType === 'Sale' ? 'Verkoop' : orderType === 'Rental' ? 'Verhuur' : orderType %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Stad</span>
+          <span class="detail-value"><%= city %></span>
+        </div>
+      </div>
+
+      <div class="action-box">
+        <p>
+          <strong>Actie Vereist:</strong> Werk uw inventarisitems bij om deze bestelling te vervullen of neem contact op met de klant over de beschikbaarheid.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-logo">XXL Lichtletters</div>
+      <div class="footer-tagline">Beheerder Meldingssysteem</div>
+      <div class="footer-contact">
+        <a href="tel:+31617311040">+31 6 1731 1040</a><br>
+        <a href="mailto:info@xxllichtletters.nl">info@xxllichtletters.nl</a>
+      </div>
+      <div class="footer-copyright">
+        Dit is een geautomatiseerde melding. Reageer alstublieft niet op deze e-mail.<br>
+        © <%= year %> XXL Lichtletters. All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

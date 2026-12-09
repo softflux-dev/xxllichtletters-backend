@@ -1,0 +1,37 @@
+{
+  "name": "lichtletters_backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "cross-env NODE_ENV=staging nodemon server.js",
+    "seed:auto-pickup-test": "cross-env NODE_ENV=staging node scripts/seed-auto-pickup-test-order.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Yasir Saheto",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.88.0",
+    "axios": "^1.13.2",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "luxon": "^3.7.2",
+    "mongoose": "^8.19.3",
+    "multer": "^2.0.2",
+    "node": "^25.1.0",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^7.0.10",
+    "nodemon": "^3.1.10",
+    "pdfkit": "^0.17.2",
+    "stripe": "^15.12.0"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
+  }
+}

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nieuwe Bestelling Toegewezen</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #1a1a2e; font-family: Arial, Helvetica, sans-serif;">
+  <!-- Wrapper table for email clients -->
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #1a1a2e;">
+    <tr>
+      <td style="padding: 40px 20px;">
+        <!-- Main container -->
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="margin: 0 auto; background-color: #252538; max-width: 600px;">
+          
+          <!-- Header -->
+          <tr>
+            <td style="background-color: #007bff; padding: 40px 30px; text-align: center;">
+              <div style="font-size: 48px; margin-bottom: 15px;">📦</div>
+              <h1 style="margin: 0 0 8px 0; font-size: 28px; font-weight: 700; color: #ffffff;">Bestelling Aan U Toegewezen</h1>
+              <p style="margin: 0; font-size: 16px; color: #e6f0ff;">Een nieuwe bezorgtaak wacht</p>
+            </td>
+          </tr>
+
+          <!-- Content -->
+          <tr>
+            <td style="padding: 40px 30px;">
+              
+              <!-- Greeting -->
+              <p style="margin: 0 0 20px 0; font-size: 22px; font-weight: 600; color: #ffffff;">
+                Beste <span style="color: #007bff;"><%= driverName %></span>,
+              </p>
+
+              <!-- Message -->
+              <p style="margin: 0 0 25px 0; color: #b8b8c8; line-height: 1.8; font-size: 16px;">
+                Er is een nieuwe bestelling aan u toegewezen! Bekijk de details hieronder en onderneem actie.
+              </p>
+
+              <!-- Order Details Section -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: rgba(255, 255, 255, 0.05); margin: 25px 0;">
+                <tr>
+                  <td style="padding: 25px;">
+                    <!-- Section Title -->
+                    <p style="margin: 0 0 20px 0; color: #007bff; font-weight: 700; font-size: 16px;">📋 Bestelgegevens</p>
+                    
+                    <!-- Detail rows -->
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="padding: 0 0 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                            <tr>
+                              <td style="color: #888888; font-size: 14px;">Bestelnummer</td>
+                              <td align="right" style="color: #ffffff; font-size: 14px; font-weight: 500;"><%= orderId %></td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                            <tr>
+                              <td style="color: #888888; font-size: 14px;">Besteltype</td>
+                              <td align="right" style="color: #ffffff; font-size: 14px; font-weight: 500;"><%= orderType === 'Sale' ? 'Verkoop' : orderType === 'Rental' ? 'Verhuur' : orderType %></td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                            <tr>
+                              <td style="color: #888888; font-size: 14px;">Klantnaam</td>
+                              <td align="right" style="color: #ffffff; font-size: 14px; font-weight: 500;"><%= customerName %></td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                            <tr>
+                              <td style="color: #888888; font-size: 14px;">Klanttelefoon</td>
+                              <td align="right" style="color: #ffffff; font-size: 14px; font-weight: 500;"><%= customerPhone %></td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                            <tr>
+                              <td style="color: #888888; font-size: 14px;">Bezorgadres</td>
+                              <td align="right" style="color: #ffffff; font-size: 14px; font-weight: 500;"><%= deliveryAddress %></td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 12px 0 0 0;">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                            <tr>
+                              <td style="color: #888888; font-size: 14px;">Stad</td>
+                              <td align="right" style="color: #ffffff; font-size: 14px; font-weight: 500;"><%= city %></td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Ordered Items Section -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: rgba(255, 255, 255, 0.05); margin: 25px 0;">
+                <tr>
+                  <td style="padding: 25px;">
+                    <p style="margin: 0 0 20px 0; color: #007bff; font-weight: 700; font-size: 16px;">📦 Te Bezorgen Items</p>
+
+                    <% if (orderedItems && orderedItems.length > 0) { %>
+                      <%
+                      // Count occurrences of each character
+                      const charCounts = {};
+                      orderedItems.forEach(function(item) {
+                        const char = typeof item === 'object' ? item.char : item;
+                        charCounts[char] = (charCounts[char] || 0) + 1;
+                      });
+                      const uniqueChars = Object.keys(charCounts);
+                      %>
+                      <div style="background-color: rgba(0, 0, 0, 0.2); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <p style="margin: 0 0 12px 0; color: #ffffff; font-size: 16px; font-weight: 600;">
+                          <%= uniqueChars.length %> <%= uniqueChars.length === 1 ? 'verschillend item' : 'verschillende items' %> te bezorgen
+                        </p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                          <% uniqueChars.forEach(function(char) { %>
+                            <% const count = charCounts[char]; %>
+                            <span style="background-color: #007bff; color: #ffffff; padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: 500; display: inline-block;">
+                              <%= char %><%= count > 1 ? ' (×' + count + ')' : '' %>
+                            </span>
+                          <% }); %>
+                        </div>
+                      </div>
+                    <% } else { %>
+                      <p style="margin: 0; color: #888888; font-style: italic;">Geen items informatie beschikbaar</p>
+                    <% } %>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Conditional: Rental Schedule -->
+              <% if (orderType === 'Rental') { %>
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: rgba(255, 255, 255, 0.05); margin: 25px 0;">
+                <tr>
+                  <td style="padding: 25px;">
+                    <p style="margin: 0 0 20px 0; color: #007bff; font-weight: 700; font-size: 16px;">📅 Verhuurschema</p>
+
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="padding: 0 0 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                            <tr>
+                              <td style="color: #888888; font-size: 14px;">Bezorgdatum</td>
+                              <td align="right" style="color: #ffffff; font-size: 14px; font-weight: 500;"><%= deliveryDate %></td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                            <tr>
+                              <td style="color: #888888; font-size: 14px;">Bezorgtijd</td>
+                              <td align="right" style="color: #ffffff; font-size: 14px; font-weight: 500;"><%= deliveryTime %></td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                            <tr>
+                              <td style="color: #888888; font-size: 14px;">Ophaaldatum</td>
+                              <td align="right" style="color: #ffffff; font-size: 14px; font-weight: 500;"><%= pickupDate %></td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 12px 0 0 0;">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                            <tr>
+                              <td style="color: #888888; font-size: 14px;">Ophaaltijd</td>
+                              <td align="right" style="color: #ffffff; font-size: 14px; font-weight: 500;"><%= pickupTime %></td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+              <% } else { %>
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: rgba(255, 255, 255, 0.05); margin: 25px 0;">
+                <tr>
+                  <td style="padding: 25px;">
+                    <p style="margin: 0 0 20px 0; color: #007bff; font-weight: 700; font-size: 16px;">📅 Bezorgschema</p>
+                    
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="padding: 0;">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                            <tr>
+                              <td style="color: #888888; font-size: 14px;">Verwachte Bezorgdatum</td>
+                              <td align="right" style="color: #ffffff; font-size: 14px; font-weight: 500;"><%= expectedDeliveryDate %></td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+              <% } %>
+
+              <!-- Action Box -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: rgba(40, 167, 69, 0.15); border-left: 4px solid #28a745; margin: 25px 0;">
+                <tr>
+                  <td style="padding: 20px;">
+                    <p style="margin: 0; color: #d4d4de; font-size: 15px; line-height: 1.6;">
+                      <span style="color: #28a745; font-weight: bold;">Actie Vereist:</span> Log in op het chauffeursportaal om deze toewijzing te accepteren of te weigeren.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Divider -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: 25px 0;">
+                <tr>
+                  <td style="height: 1px; background-color: rgba(255, 255, 255, 0.1);"></td>
+                </tr>
+              </table>
+
+              <!-- Signature -->
+              <p style="margin: 0; color: #b8b8c8; font-size: 15px; line-height: 1.6;">
+                Met vriendelijke groet,<br>
+                <span style="color: #ff6600; font-weight: bold;">Team XXL Lichtletters</span>
+              </p>
+
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: rgba(0, 0, 0, 0.3); padding: 30px; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+              <p style="margin: 0 0 8px 0; font-size: 22px; font-weight: 700; color: #ff6600; letter-spacing: 1px;">XXL Lichtletters</p>
+              <p style="margin: 0 0 15px 0; color: #888888; font-size: 13px; font-style: italic;">Uw momenten verlichten</p>
+              <p style="margin: 0 0 15px 0; color: #b8b8c8; font-size: 13px; line-height: 1.8;">
+                <a href="tel:+31617311040" style="color: #ff6600; text-decoration: none;">+31 6 1731 1040</a><br>
+                <a href="mailto:info@xxllichtletters.nl" style="color: #ff6600; text-decoration: none;">info@xxllichtletters.nl</a>
+              </p>
+              <p style="margin: 0; color: #666666; font-size: 12px;">
+                © <%= year %> XXL Lichtletters. All Rights Reserved.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

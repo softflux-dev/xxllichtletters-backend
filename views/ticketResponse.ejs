@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reactie op supportticket</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #ffffff;
+    }
+    .container {
+      max-width: 600px;
+      background: linear-gradient(145deg, #1e1e2e 0%, #252538 100%);
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .header {
+      background: linear-gradient(135deg, #ff6600 0%, #e65c00 100%);
+      padding: 40px 30px;
+      text-align: center;
+    }
+    .header-icon { font-size: 48px; margin-bottom: 15px; }
+    .header-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .header-subtitle {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .content { padding: 40px 30px; }
+    .greeting {
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+    .greeting strong { color: #ff6600; }
+    .message {
+      color: #b8b8c8;
+      line-height: 1.8;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .ticket-info {
+      background: rgba(255, 102, 0, 0.1);
+      border: 1px solid rgba(255, 102, 0, 0.3);
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+    .ticket-info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .ticket-info-row:last-child { border-bottom: none; }
+    .ticket-info-label {
+      color: #888;
+      font-size: 14px;
+    }
+    .ticket-info-value {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .response-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid #ff6600;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+    }
+    .response-box p {
+      color: #d4d4de;
+      font-size: 15px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      margin: 25px 0;
+    }
+    .signature {
+      color: #b8b8c8;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .signature strong { color: #ff6600; }
+    .footer {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .footer-logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ff6600;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .footer-tagline {
+      color: #888;
+      font-size: 13px;
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+    .footer-contact {
+      color: #b8b8c8;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .footer-contact a {
+      color: #ff6600;
+      text-decoration: none;
+    }
+    .footer-copyright {
+      color: #666;
+      font-size: 12px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-icon">💬</div>
+      <div class="header-title">Reactie op uw Ticket</div>
+      <div class="header-subtitle">Ticket <%= ticketId %></div>
+    </div>
+
+    <div class="content">
+      <div class="greeting">
+        Hallo <strong><%= customerName %></strong>,
+      </div>
+
+      <p class="message">
+        We hebben gereageerd op uw supportticket. Hieronder vindt u ons antwoord:
+      </p>
+
+      <div class="ticket-info">
+        <div class="ticket-info-row">
+          <span class="ticket-info-label">Ticket ID</span>
+          <span class="ticket-info-value"><%= ticketId %></span>
+        </div>
+        <div class="ticket-info-row">
+          <span class="ticket-info-label">Onderwerp</span>
+          <span class="ticket-info-value"><%= subject %></span>
+        </div>
+      </div>
+
+      <div class="response-box">
+        <p><%= responseMessage %></p>
+      </div>
+
+      <p class="message">
+        Als u nog verdere vragen heeft, neem gerust contact met ons op.
+      </p>
+
+      <div class="divider"></div>
+
+      <p class="signature">
+        Met vriendelijke groet,<br>
+        <strong>Team XXL Lichtletters</strong>
+      </p>
+    </div>
+
+    <div class="footer">
+      <div class="footer-logo">XXL Lichtletters</div>
+      <div class="footer-tagline">Uw momenten verlichten</div>
+      <div class="footer-contact">
+        <a href="tel:+31617311040">+31 6 1731 1040</a><br>
+        <a href="mailto:info@xxllichtletters.nl">info@xxllichtletters.nl</a>
+      </div>
+      <div class="footer-copyright">
+        Dit is een geautomatiseerd bericht.<br>
+        &copy; <%= year %> XXL Lichtletters. Alle rechten voorbehouden.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

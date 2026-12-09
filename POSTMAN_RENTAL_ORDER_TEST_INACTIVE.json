@@ -1,0 +1,23 @@
+{
+  "fullName": "Yasir Saheto",
+  "email": "yasirsaheto11@gmail.com",
+  "phoneNumber": "+31612345678",
+  "city": "Amsterdam",
+  "deliveryAddress": "Damrak 1, 1012 LG Amsterdam",
+  "orderType": "Rental",
+  "deliveryMethod": "OnDelivery",
+  "rentalDetails": {
+    "enteredItem": "AATVZ#",
+    "selectedItems": [
+      "Letter (A,B,C)"
+    ],
+    "quantity": 3,
+    "deliveryDate": "2026-01-02",
+    "deliveryTime": "14:30",
+    "pickupDate": "2026-01-06",
+    "pickupTime": "16:00"
+  },
+  "lat": 52.370216,
+  "long": 4.895168,
+  "language": "en"
+}
